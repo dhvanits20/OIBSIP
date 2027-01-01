@@ -14,7 +14,10 @@ This repository contains all tasks completed for the Oasis Infobyte Student Inte
 - [`WebDev-L1-TemperatureConverter`](./WebDev-L1-TemperatureConverter/) — Interactive Celsius / Fahrenheit / Kelvin converter (HTML5, CSS3, Vanilla JS)
 
 ### Level 2
-- [`WebDev-L2-Calculator`](./WebDev-L2-Calculator/) — Browser-based calculator with operator chaining (HTML5, CSS3, Vanilla JS)
-- [`WebDev-L2-TributePage`](./WebDev-L2-TributePage/) — Responsive tribute page (HTML5, CSS3)
+- [`WebDev-L2-Calculator`](./WebDev-L2-Calculator/) — Scientific calculator with operator chaining (HTML5, CSS3, Vanilla JS)
+- [`WebDev-L2-TributePage`](./WebDev-L2-TributePage/) — Interactive tribute page (HTML5, CSS3, Vanilla JS)
 - [`WebDev-L2-ToDoApp`](./WebDev-L2-ToDoApp/) — Persistent to-do web app with pending/completed lists (HTML5, CSS3, Vanilla JS)
 - [`WebDev-L2-LoginAuth`](./WebDev-L2-LoginAuth/) — Client-side authentication system with SHA-256 hashing & protected dashboard (HTML5, CSS3, Vanilla JS)
+
+### Level 3
+- [`WebDev-L3-PizzaDelivery`](./WebDev-L3-PizzaDelivery/) — Full-stack Pizza Delivery & Inventory Management platform (React, Node.js, Express, MongoDB, Razorpay test mode)
