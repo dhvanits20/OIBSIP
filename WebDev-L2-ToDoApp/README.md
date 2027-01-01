@@ -1,14 +1,32 @@
-# WebDev-L2-ToDoApp
+<div align="center">
 
-Oasis Infobyte SIP — Web Development & Designing (Level 2, Task 3).
+# TaskFlow — Persistent To-Do Web App
+
+**Oasis Infobyte SIP · Web Development & Designing (Level 2 · Task 3)**
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)]()
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)]()
+[![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-0f172a?style=flat-square)]()
+
+</div>
+
+---
 
 ## Overview
-An interactive to-do web application built with **HTML5**, **CSS3**, and **Vanilla JavaScript** with `localStorage` persistence.
 
-## Implemented Features
-- Add new tasks directly into the **Pending Tasks** list
-- **Mark Complete** toggle that moves tasks to **Completed Tasks** (and back if needed)
-- Inline **Edit** mode and permanent **Delete** button on every task
-- Live `"X pending"` and `"Y completed"` count indicators
-- Added/completed timestamps on each task
-- `localStorage` persistence across page reloads and friendly empty-state messages
+A clean daily task workspace organized into **Pending Tasks** and **Completed Tasks** with priority tags, inline editing, live search filtering, and automatic `localStorage` persistence.
+
+## Feature Checklist
+
+- **Add & Prioritize:** Create tasks with `High`, `Medium`, or `Low` priority badges.
+- **Two-List Workflow:** Live `"X pending"` and `"Y completed"` counters with friendly empty states.
+- **Inline Editing:** Edit any task inline (`Enter` to save, `Esc` to cancel) or delete permanently.
+- **Search & Timestamps:** Filter tasks in real time and view added/completed timestamps.
+- **Persistence:** Survives browser refreshes via `localStorage`.
+
+<details>
+<summary><strong>How to Run</strong></summary>
+
+Open [`index.html`](./index.html) directly in any browser.
+
+</details>
