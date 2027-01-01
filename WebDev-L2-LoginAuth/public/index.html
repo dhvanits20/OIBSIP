@@ -14,10 +14,10 @@
     <aside class="brand-panel">
       <div class="brand-mark">VaultAuth</div>
       <div class="brand-copy">
-        <h2>Client-side session security, built cleanly.</h2>
-        <p>Sign in with SHA-256 hashed credentials or connect via Google, GitHub, or LinkedIn.</p>
+        <h2>Full-stack authentication with real OAuth 2.0.</h2>
+        <p>Sign in using Google, GitHub, LinkedIn, or bcrypt-hashed credentials backed by HTTP-only session cookies.</p>
       </div>
-      <p class="brand-foot">Zero external dependencies &middot; Local session guard</p>
+      <p class="brand-foot">Express &middot; bcrypt &middot; OAuth 2.0</p>
     </aside>
 
     <main class="form-panel">
@@ -26,18 +26,18 @@
         <p class="subtitle">Continue with a social provider or your registered email.</p>
 
         <div class="oauth-stack" aria-label="Social sign-in providers">
-          <button type="button" class="oauth-btn" data-provider="Google">
+          <a href="/auth/google" class="oauth-btn">
             <span class="oauth-icon g-icon">G</span>
             <span>Continue with Google</span>
-          </button>
-          <button type="button" class="oauth-btn" data-provider="GitHub">
+          </a>
+          <a href="/auth/github" class="oauth-btn">
             <span class="oauth-icon gh-icon">GH</span>
             <span>Continue with GitHub</span>
-          </button>
-          <button type="button" class="oauth-btn" data-provider="LinkedIn">
+          </a>
+          <a href="/auth/linkedin" class="oauth-btn">
             <span class="oauth-icon li-icon">in</span>
             <span>Continue with LinkedIn</span>
-          </button>
+          </a>
         </div>
 
         <div class="divider"><span>or sign in with email</span></div>
@@ -66,23 +66,6 @@
         </p>
       </div>
     </main>
-  </div>
-
-  <div id="oauth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="oauth-title">
-    <div class="modal-card">
-      <h2 id="oauth-title">Continue with Provider</h2>
-      <p id="oauth-subtitle" class="modal-sub">Enter your account email to simulate OAuth sign-in.</p>
-      <form id="oauth-form">
-        <div class="field">
-          <label for="oauth-email">Account Email</label>
-          <input id="oauth-email" type="email" required placeholder="dhvanit@example.com" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="oauth-cancel" class="btn-secondary">Cancel</button>
-          <button type="submit" class="btn-primary">Authorize &amp; Continue</button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <script src="auth.js"></script>

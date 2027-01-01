@@ -15,9 +15,9 @@
       <div class="brand-mark">VaultAuth</div>
       <div class="brand-copy">
         <h2>Register once, access your protected workspace.</h2>
-        <p>Enforces strong password rules, duplicate account checks, and SHA-256 digest storage.</p>
+        <p>Enforces strong password rules, duplicate account checks, bcrypt hashing, and real OAuth 2.0 providers.</p>
       </div>
-      <p class="brand-foot">Web Crypto API &middot; Session Protected</p>
+      <p class="brand-foot">Express &middot; bcrypt &middot; OAuth 2.0</p>
     </aside>
 
     <main class="form-panel">
@@ -26,18 +26,18 @@
         <p class="subtitle">Sign up with Google, GitHub, LinkedIn, or email.</p>
 
         <div class="oauth-stack" aria-label="Social sign-up providers">
-          <button type="button" class="oauth-btn" data-provider="Google">
+          <a href="/auth/google" class="oauth-btn">
             <span class="oauth-icon g-icon">G</span>
             <span>Sign up with Google</span>
-          </button>
-          <button type="button" class="oauth-btn" data-provider="GitHub">
+          </a>
+          <a href="/auth/github" class="oauth-btn">
             <span class="oauth-icon gh-icon">GH</span>
             <span>Sign up with GitHub</span>
-          </button>
-          <button type="button" class="oauth-btn" data-provider="LinkedIn">
+          </a>
+          <a href="/auth/linkedin" class="oauth-btn">
             <span class="oauth-icon li-icon">in</span>
             <span>Sign up with LinkedIn</span>
-          </button>
+          </a>
         </div>
 
         <div class="divider"><span>or register with email</span></div>
@@ -70,23 +70,6 @@
         </p>
       </div>
     </main>
-  </div>
-
-  <div id="oauth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="oauth-title">
-    <div class="modal-card">
-      <h2 id="oauth-title">Continue with Provider</h2>
-      <p id="oauth-subtitle" class="modal-sub">Enter your account email to simulate OAuth sign-up.</p>
-      <form id="oauth-form">
-        <div class="field">
-          <label for="oauth-email">Account Email</label>
-          <input id="oauth-email" type="email" required placeholder="dhvanit@example.com" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="oauth-cancel" class="btn-secondary">Cancel</button>
-          <button type="submit" class="btn-primary">Authorize &amp; Continue</button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <script src="auth.js"></script>
