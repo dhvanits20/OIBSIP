@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Precision Calculator</title>
+  <title>Scientific Calculator &mdash; CALC-02S</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -11,10 +11,13 @@
 </head>
 <body>
   <main class="workspace">
-    <section class="calculator" aria-label="Calculator">
+    <section class="calculator" aria-label="Scientific Calculator">
       <div class="device-top">
-        <span class="model-name">CALC-02</span>
-        <span class="kbd-hint">Keyboard supported</span>
+        <span class="model-name">CALC-02S &middot; SCIENTIFIC</span>
+        <div class="status-pills">
+          <button type="button" id="angle-toggle" class="pill-btn" title="Toggle Degrees / Radians">DEG</button>
+          <span id="mem-indicator" class="mem-badge hidden">M</span>
+        </div>
       </div>
 
       <div class="lcd" aria-live="polite">
@@ -23,28 +26,60 @@
       </div>
 
       <div class="keys">
+        <!-- Row 1: Memory & Angle / Clear -->
+        <button type="button" class="key key-mem" data-mem="MC">MC</button>
+        <button type="button" class="key key-mem" data-mem="MR">MR</button>
+        <button type="button" class="key key-mem" data-mem="M+">M+</button>
+        <button type="button" class="key key-mem" data-mem="M-">M&minus;</button>
         <button type="button" class="key key-util" data-action="clear">C</button>
         <button type="button" class="key key-util" data-action="backspace">&#9003;</button>
-        <button type="button" class="key key-util" data-action="sign">&plus;/&minus;</button>
+
+        <!-- Row 2: Inverse Trig & Grouping -->
+        <button type="button" class="key key-sci" data-fn="asin">sin&#8315;&sup1;</button>
+        <button type="button" class="key key-sci" data-fn="acos">cos&#8315;&sup1;</button>
+        <button type="button" class="key key-sci" data-fn="atan">tan&#8315;&sup1;</button>
+        <button type="button" class="key key-sci" data-insert="(">(</button>
+        <button type="button" class="key key-sci" data-insert=")">)</button>
+        <button type="button" class="key key-sci" data-postfix="%">%</button>
+
+        <!-- Row 3: Trig, Logs & Exp -->
+        <button type="button" class="key key-sci" data-fn="sin">sin</button>
+        <button type="button" class="key key-sci" data-fn="cos">cos</button>
+        <button type="button" class="key key-sci" data-fn="tan">tan</button>
+        <button type="button" class="key key-sci" data-fn="ln">ln</button>
+        <button type="button" class="key key-sci" data-fn="log">log</button>
         <button type="button" class="key key-op" data-op="/">&#247;</button>
 
+        <!-- Row 4: Powers, Roots & Digits 7-9 -->
+        <button type="button" class="key key-sci" data-fn="sqrt">&radic;x</button>
+        <button type="button" class="key key-sci" data-postfix="^2">x&sup2;</button>
         <button type="button" class="key" data-digit="7">7</button>
         <button type="button" class="key" data-digit="8">8</button>
         <button type="button" class="key" data-digit="9">9</button>
         <button type="button" class="key key-op" data-op="*">&#215;</button>
 
+        <!-- Row 5: Exponentials, Power & Digits 4-6 -->
+        <button type="button" class="key key-sci" data-op="^">x&#696;</button>
+        <button type="button" class="key key-sci" data-fn="exp">e&#739;</button>
         <button type="button" class="key" data-digit="4">4</button>
         <button type="button" class="key" data-digit="5">5</button>
         <button type="button" class="key" data-digit="6">6</button>
         <button type="button" class="key key-op" data-op="-">&minus;</button>
 
+        <!-- Row 6: Factorial, Reciprocal & Digits 1-3 -->
+        <button type="button" class="key key-sci" data-postfix="!">n!</button>
+        <button type="button" class="key key-sci" data-fn="inv">1/x</button>
         <button type="button" class="key" data-digit="1">1</button>
         <button type="button" class="key" data-digit="2">2</button>
         <button type="button" class="key" data-digit="3">3</button>
         <button type="button" class="key key-op" data-op="+">+</button>
 
-        <button type="button" class="key key-zero" data-digit="0">0</button>
+        <!-- Row 7: Constants, Ans, 0, Decimal, Sign, Equals -->
+        <button type="button" class="key key-sci" data-const="pi">&pi;</button>
+        <button type="button" class="key key-sci" data-const="e">e</button>
+        <button type="button" class="key" data-digit="0">0</button>
         <button type="button" class="key" data-digit=".">.</button>
+        <button type="button" class="key key-util" data-action="ans">Ans</button>
         <button type="button" class="key key-eq" data-action="equals">=</button>
       </div>
     </section>
@@ -54,6 +89,7 @@
         <h2>History Tape</h2>
         <button type="button" id="clear-history" class="tape-clear">Clear</button>
       </div>
+      <p class="tape-hint">Click any entry to reuse its result.</p>
       <ul id="history-list" class="history-list">
         <li class="history-empty">No calculations yet.</li>
       </ul>

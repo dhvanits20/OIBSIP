@@ -18,7 +18,7 @@ body {
 
 .workspace {
   display: grid;
-  grid-template-columns: 340px 260px;
+  grid-template-columns: 470px 260px;
   gap: 1.25rem;
   align-items: start;
 }
@@ -40,7 +40,6 @@ body {
   margin-bottom: 0.75rem;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
-  color: #71717a;
 }
 
 .model-name {
@@ -49,31 +48,66 @@ body {
   color: #27272a;
 }
 
+.status-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pill-btn {
+  border: 1px solid #d4d4d0;
+  background: #ffffff;
+  color: #18181b;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  background: #e4e4df;
+}
+
+.mem-badge {
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 5px;
+}
+
+.hidden {
+  display: none;
+}
+
 .lcd {
   background: #1f2421;
   color: #e2e8f0;
   border-radius: 10px;
   padding: 1rem 1.1rem;
   text-align: right;
-  min-height: 92px;
+  min-height: 98px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.05rem;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
   font-family: "JetBrains Mono", monospace;
   overflow: hidden;
 }
 
 .expression {
-  min-height: 1.15rem;
-  font-size: 0.82rem;
+  min-height: 1.2rem;
+  font-size: 0.84rem;
   color: #94a3b8;
   word-break: break-all;
 }
 
 .result {
-  font-size: 2rem;
+  font-size: 1.95rem;
   font-weight: 600;
   color: #f8fafc;
   word-break: break-all;
@@ -81,16 +115,16 @@ body {
 
 .keys {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.65rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.52rem;
 }
 
 .key {
   border: 1px solid #d4d4d0;
-  border-radius: 10px;
-  padding: 0.95rem 0;
+  border-radius: 9px;
+  padding: 0.78rem 0.2rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 1.1rem;
+  font-size: 0.92rem;
   font-weight: 600;
   background: #ffffff;
   color: #18181b;
@@ -108,9 +142,21 @@ body {
   box-shadow: none;
 }
 
+.key-sci {
+  background: #ebebea;
+  color: #27272a;
+  font-size: 0.82rem;
+}
+
+.key-mem {
+  background: #e4e4df;
+  color: #3f3f46;
+  font-size: 0.78rem;
+}
+
 .key-util {
   background: #e4e4df;
-  color: #27272a;
+  color: #18181b;
 }
 
 .key-op {
@@ -135,26 +181,21 @@ body {
   background: #c2410c;
 }
 
-.key-zero {
-  grid-column: span 2;
-}
-
 /* History Tape */
 .tape-panel {
   background: #ffffff;
   border: 1px solid #d4d4d0;
   border-radius: 16px;
   padding: 1.15rem;
-  min-height: 320px;
+  min-height: 410px;
 }
 
 .tape-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid #e4e4e7;
-  margin-bottom: 0.85rem;
 }
 
 .tape-head h2 {
@@ -174,21 +215,32 @@ body {
   color: #18181b;
 }
 
+.tape-hint {
+  font-size: 0.75rem;
+  color: #71717a;
+  margin: 0.55rem 0 0.85rem;
+}
+
 .history-list {
   list-style: none;
   display: grid;
-  gap: 0.65rem;
-  max-height: 320px;
+  gap: 0.6rem;
+  max-height: 330px;
   overflow-y: auto;
 }
 
 .history-item {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   padding: 0.55rem 0.65rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+  cursor: pointer;
+}
+
+.history-item:hover {
+  border-color: #94a3b8;
 }
 
 .history-item span {
@@ -202,14 +254,25 @@ body {
 
 .history-empty {
   color: #a1a1aa;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   padding: 1rem 0;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px) {
   .workspace {
     grid-template-columns: 1fr;
     width: 100%;
-    max-width: 360px;
+    max-width: 470px;
+  }
+}
+
+@media (max-width: 480px) {
+  .keys {
+    gap: 0.4rem;
+  }
+
+  .key {
+    padding: 0.68rem 0.1rem;
+    font-size: 0.8rem;
   }
 }
