@@ -14,33 +14,16 @@
     <aside class="brand-panel">
       <div class="brand-mark">VaultAuth</div>
       <div class="brand-copy">
-        <h2>Full-stack authentication with real OAuth 2.0.</h2>
-        <p>Sign in using Google, GitHub, LinkedIn, or bcrypt-hashed credentials backed by HTTP-only session cookies.</p>
+        <h2>Client-side session security, built cleanly.</h2>
+        <p>Credentials are hashed in-browser using Web Crypto SHA-256 before persistence—never stored in plain text.</p>
       </div>
-      <p class="brand-foot">Express &middot; bcrypt &middot; OAuth 2.0</p>
+      <p class="brand-foot">Zero external dependencies &middot; Local session guard</p>
     </aside>
 
     <main class="form-panel">
       <div class="form-box">
         <h1>Sign in to your account</h1>
-        <p class="subtitle">Continue with a social provider or your registered email.</p>
-
-        <div class="oauth-stack" aria-label="Social sign-in providers">
-          <a href="/auth/google" class="oauth-btn">
-            <span class="oauth-icon g-icon">G</span>
-            <span>Continue with Google</span>
-          </a>
-          <a href="/auth/github" class="oauth-btn">
-            <span class="oauth-icon gh-icon">GH</span>
-            <span>Continue with GitHub</span>
-          </a>
-          <a href="/auth/linkedin" class="oauth-btn">
-            <span class="oauth-icon li-icon">in</span>
-            <span>Continue with LinkedIn</span>
-          </a>
-        </div>
-
-        <div class="divider"><span>or sign in with email</span></div>
+        <p class="subtitle">Enter your registered username or email to continue.</p>
 
         <form id="login-form" novalidate>
           <div class="field">

@@ -15,32 +15,15 @@
       <div class="brand-mark">VaultAuth</div>
       <div class="brand-copy">
         <h2>Register once, access your protected workspace.</h2>
-        <p>Enforces strong password rules, duplicate account checks, bcrypt hashing, and real OAuth 2.0 providers.</p>
+        <p>Enforces strong password rules, duplicate account checks, and SHA-256 digest storage.</p>
       </div>
-      <p class="brand-foot">Express &middot; bcrypt &middot; OAuth 2.0</p>
+      <p class="brand-foot">Web Crypto API &middot; Session Protected</p>
     </aside>
 
     <main class="form-panel">
       <div class="form-box">
         <h1>Create your account</h1>
-        <p class="subtitle">Sign up with Google, GitHub, LinkedIn, or email.</p>
-
-        <div class="oauth-stack" aria-label="Social sign-up providers">
-          <a href="/auth/google" class="oauth-btn">
-            <span class="oauth-icon g-icon">G</span>
-            <span>Sign up with Google</span>
-          </a>
-          <a href="/auth/github" class="oauth-btn">
-            <span class="oauth-icon gh-icon">GH</span>
-            <span>Sign up with GitHub</span>
-          </a>
-          <a href="/auth/linkedin" class="oauth-btn">
-            <span class="oauth-icon li-icon">in</span>
-            <span>Sign up with LinkedIn</span>
-          </a>
-        </div>
-
-        <div class="divider"><span>or register with email</span></div>
+        <p class="subtitle">Choose a unique username or email and a strong password.</p>
 
         <form id="register-form" novalidate>
           <div class="field">

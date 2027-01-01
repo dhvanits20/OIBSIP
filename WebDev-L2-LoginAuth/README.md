@@ -1,24 +1,12 @@
-# WebDev-L2-LoginAuth (VaultAuth)
+# WebDev-L2-LoginAuth
 
 Oasis Infobyte SIP — Web Development & Designing (Level 2, Task 4).
 
 ## Overview
-Full-stack authentication system built with **Node.js, Express, express-session, bcryptjs**, and **real OAuth 2.0** for **Google**, **GitHub**, and **LinkedIn**.
+A client-side authentication system with registration, login validation, SHA-256 password hashing, and a protected dashboard page.
 
-## Setup & Running
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy `.env.example` to `.env` and add your OAuth Client IDs and Secrets:
-   ```bash
-   cp .env.example .env
-   ```
-   - **Google Redirect URI:** `http://localhost:3000/auth/google/callback`
-   - **GitHub Callback URL:** `http://localhost:3000/auth/github/callback`
-   - **LinkedIn Redirect URL:** `http://localhost:3000/auth/linkedin/callback`
-3. Start the server:
-   ```bash
-   npm start
-   ```
-4. Open `http://localhost:3000` in your browser.
+## Implemented Features
+- **Registration (`register.html`):** enforces non-empty fields, minimum 8-character password with at least 1 number, and duplicate username/email checks
+- **Login (`index.html`):** validates credentials without revealing which field is incorrect
+- **Password Security:** hashes passwords using the browser's `crypto.subtle` SHA-256 API before storing in `localStorage`
+- **Protected Dashboard (`dashboard.html`):** redirects unauthenticated visitors to `index.html`; includes a Sign Out button that clears the session
