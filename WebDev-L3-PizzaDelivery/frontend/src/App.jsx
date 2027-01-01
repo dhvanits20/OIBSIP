@@ -44,6 +44,7 @@ export default function App() {
   const [pendingOrder, setPendingOrder] = useState(null);
   const [razorpayModal, setRazorpayModal] = useState(null);
   const [checkoutOrder, setCheckoutOrder] = useState(null);
+  const [completedOrderModal, setCompletedOrderModal] = useState(null);
   const [orderNotice, setOrderNotice] = useState("");
 
   async function loadPublicMenu() {
@@ -129,7 +130,7 @@ export default function App() {
   async function confirmRazorpaySuccess() {
     if (!checkoutOrder || !razorpayModal) return;
     const paymentId = `pay_test_${Date.now().toString().slice(-6)}`;
-    await apiRequest(
+    const res = await apiRequest(
       "/api/orders",
       {
         method: "POST",
@@ -150,7 +151,8 @@ export default function App() {
     setSauceId("");
     setCheeseId("");
     setVegIds([]);
-    setOrderNotice("Payment confirmed! Track your order status below.");
+    setCompletedOrderModal(res.order);
+    setOrderNotice("Order Completed! Your order has been sent to the kitchen.");
     loadMyOrders(token);
   }
 
@@ -233,9 +235,14 @@ export default function App() {
               </button>
 
               {user ? (
-                <button type="button" className="btn-gold" onClick={handleLogout}>
-                  Logout ({user.name.split(" ")[0]})
-                </button>
+                <>
+                  <a href="#my-orders" className="btn-outline" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.35)" }}>
+                    Orders ({orders.length})
+                  </a>
+                  <button type="button" className="btn-gold" onClick={handleLogout}>
+                    Logout ({user.name.split(" ")[0]})
+                  </button>
+                </>
               ) : (
                 <a href="#menu" className="btn-gold">Order Online</a>
               )}
@@ -480,31 +487,63 @@ export default function App() {
         </div>
       </section>
 
-      {/* Live Orders Section (visible when logged in as customer) */}
+      {/* Live & Past Orders Section (visible when logged in as customer) */}
       {user && (
         <section id="my-orders" className="portal-section">
-          <div className="container">
+          <div className="container" style={{ display: "grid", gap: "1.5rem" }}>
             <div className="card">
-              <h2 style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>Your Live Orders</h2>
-              {orders.length === 0 ? (
-                <p style={{ color: "#64748b" }}>No orders placed yet. Pick a pizza above!</p>
+              <h2 style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>
+                Active Orders ({orders.filter((o) => o.status !== "Sent to Delivery").length})
+              </h2>
+              {orders.filter((o) => o.status !== "Sent to Delivery").length === 0 ? (
+                <p style={{ color: "#64748b" }}>No active orders in the kitchen right now.</p>
               ) : (
                 <div style={{ display: "grid", gap: "0.85rem" }}>
-                  {orders.map((ord) => (
-                    <div key={ord.id} style={{ border: "1px solid #e4e4e7", borderRadius: "10px", padding: "1rem" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
-                        <strong>{ord.id} &mdash; {ord.itemsSummary}</strong>
-                        <span>&#8377;{ord.totalAmount} &middot; {ord.paymentStatus}</span>
+                  {orders
+                    .filter((o) => o.status !== "Sent to Delivery")
+                    .map((ord) => (
+                      <div key={ord.id} style={{ border: "1px solid #e4e4e7", borderRadius: "10px", padding: "1rem" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+                          <strong>{ord.id} &mdash; {ord.itemsSummary}</strong>
+                          <span>&#8377;{ord.totalAmount} &middot; {ord.paymentStatus}</span>
+                        </div>
+                        <p style={{ fontSize: "0.8rem", color: "#64748b", marginTop: "0.25rem" }}>
+                          Placed: {new Date(ord.createdAt).toLocaleString()} &middot; Payment ID: {ord.paymentId}
+                        </p>
+                        <div className="status-steps">
+                          {ORDER_STAGES.map((stage) => (
+                            <span key={stage} className={`step-pill ${ord.status === stage ? "active" : ""}`}>
+                              {stage}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <div className="status-steps">
-                        {ORDER_STAGES.map((stage) => (
-                          <span key={stage} className={`step-pill ${ord.status === stage ? "active" : ""}`}>
-                            {stage}
-                          </span>
-                        ))}
+                    ))}
+                </div>
+              )}
+            </div>
+
+            <div className="card">
+              <h2 style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>
+                Past Orders ({orders.filter((o) => o.status === "Sent to Delivery").length})
+              </h2>
+              {orders.filter((o) => o.status === "Sent to Delivery").length === 0 ? (
+                <p style={{ color: "#64748b" }}>Completed and delivered orders will appear here.</p>
+              ) : (
+                <div style={{ display: "grid", gap: "0.85rem" }}>
+                  {orders
+                    .filter((o) => o.status === "Sent to Delivery")
+                    .map((ord) => (
+                      <div key={ord.id} style={{ border: "1px solid #e4e4e7", borderRadius: "10px", padding: "1rem", background: "#fafafa" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
+                          <strong>{ord.id} &mdash; {ord.itemsSummary}</strong>
+                          <span className="badge badge-ok">Sent to Delivery</span>
+                        </div>
+                        <p style={{ fontSize: "0.82rem", color: "#64748b", marginTop: "0.3rem" }}>
+                          &#8377;{ord.totalAmount} &middot; {new Date(ord.createdAt).toLocaleString()} &middot; Payment ID: {ord.paymentId}
+                        </p>
                       </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               )}
             </div>
@@ -612,6 +651,37 @@ export default function App() {
               <button type="button" className="btn-gold" style={{ flex: 1 }} onClick={confirmRazorpaySuccess}>
                 Success (Confirm Test Payment)
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Order Completed Confirmation Modal */}
+      {completedOrderModal && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal-box" style={{ textAlign: "center" }}>
+            <span className="badge badge-ok" style={{ marginBottom: "0.75rem" }}>Payment Successful</span>
+            <h3 style={{ fontSize: "1.45rem", marginBottom: "0.4rem" }}>Order Completed!</h3>
+            <p style={{ fontSize: "0.9rem", color: "#64748b", marginBottom: "1rem" }}>
+              Your order <strong>{completedOrderModal.id}</strong> has been confirmed and sent to the kitchen.
+            </p>
+            <div style={{ background: "#fafafa", border: "1px solid #e4e4e7", borderRadius: "10px", padding: "0.9rem", textAlign: "left", fontSize: "0.88rem", marginBottom: "1.25rem" }}>
+              <p><strong>Item:</strong> {completedOrderModal.itemsSummary}</p>
+              <p><strong>Amount Paid:</strong> &#8377;{completedOrderModal.totalAmount}</p>
+              <p><strong>Payment ID:</strong> {completedOrderModal.paymentId}</p>
+              <p><strong>Status:</strong> {completedOrderModal.status}</p>
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem" }}>
+              <button type="button" className="btn-outline" onClick={() => setCompletedOrderModal(null)}>
+                Close
+              </button>
+              <a
+                href="#my-orders"
+                className="btn-gold"
+                style={{ flex: 1 }}
+                onClick={() => setCompletedOrderModal(null)}
+              >
+                View My Orders
+              </a>
             </div>
           </div>
         </div>
