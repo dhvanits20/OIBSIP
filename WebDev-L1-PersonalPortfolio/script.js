@@ -174,11 +174,11 @@ const CERTIFICATES = [
     url: "https://certificates.simplicdn.net/share/8510358_88751071750947810475.pdf",
   },
   {
-    title: "Business Analytics with Excel",
-    issuer: "Simplilearn",
-    date: "Jul 2025",
-    id: "Credential ID: 8686097",
-    url: "https://certificates.simplicdn.net/share/8686097_88751071753464152998.pdf",
+    title: "Generative AI & Accelerated Computing",
+    issuer: "NVIDIA Deep Learning Institute",
+    date: "Verified Credential",
+    id: "NVIDIA DLI Certificate",
+    url: "https://www.linkedin.com/in/dhvanitshah-/details/certifications/",
   },
 ];
 
