@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SecureAuth</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <span class="badge">Level 2 · Task 4</span>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to access your protected dashboard.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-username">Username or Email</label>
+          <input id="login-username" type="text" placeholder="Enter your username or email" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+        </div>
+
+        <p id="auth-message" class="message" role="alert"></p>
+
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <p class="switch-link">
+        Don't have an account? <a href="register.html">Register here</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

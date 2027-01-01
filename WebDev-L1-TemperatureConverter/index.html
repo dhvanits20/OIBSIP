@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="app-title">
+      <header class="card-header">
+        <span class="tag">Level 1 · Task 3</span>
+        <h1 id="app-title">Temperature Converter</h1>
+        <p>Convert between Celsius, Fahrenheit, and Kelvin with instant validation.</p>
+      </header>
+
+      <form id="converter-form" novalidate>
+        <div class="field">
+          <label for="temp-input">Temperature Value</label>
+          <input
+            id="temp-input"
+            name="temp"
+            type="text"
+            inputmode="decimal"
+            placeholder="e.g. 25 or -40"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <span class="label-text">Input Unit</span>
+          <div class="unit-group" role="radiogroup" aria-label="Input temperature unit">
+            <label class="unit-option">
+              <input type="radio" name="unit" value="C" checked />
+              <span>Celsius (&deg;C)</span>
+            </label>
+            <label class="unit-option">
+              <input type="radio" name="unit" value="F" />
+              <span>Fahrenheit (&deg;F)</span>
+            </label>
+            <label class="unit-option">
+              <input type="radio" name="unit" value="K" />
+              <span>Kelvin (K)</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="convert-btn" class="convert-btn">Convert</button>
+      </form>
+
+      <section class="results" aria-live="polite" aria-label="Converted results">
+        <div class="result-box">
+          <span class="result-label">Celsius</span>
+          <strong id="res-c">-- &deg;C</strong>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Fahrenheit</span>
+          <strong id="res-f">-- &deg;F</strong>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Kelvin</span>
+          <strong id="res-k">-- K</strong>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

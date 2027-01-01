@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPulse — Smart Focus & Productivity Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">Nova<span>Pulse</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact" class="nav-cta">Get Started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Built for Deep Work</span>
+          <h1>Ship better work in half the noise.</h1>
+          <p class="hero-sub">
+            NovaPulse unifies distraction-free focus timers, project roadmaps, and calm team check-ins into one fast workspace designed for builders.
+          </p>
+          <div class="hero-actions">
+            <a href="#features" class="btn btn-primary">Explore Features</a>
+            <a href="#about" class="btn btn-secondary">How It Works</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>42k+</strong>
+              <span>Active Builders</span>
+            </div>
+            <div>
+              <strong>99.9%</strong>
+              <span>Uptime</span>
+            </div>
+            <div>
+              <strong>4.9/5</strong>
+              <span>User Rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="mockup-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="mockup-title">Today's Focus Sprint</span>
+          </div>
+          <div class="mockup-body">
+            <div class="sprint-timer">25:00</div>
+            <p class="sprint-label">Deep Work · Frontend Architecture</p>
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+            <ul class="mockup-tasks">
+              <li class="done">Finalize responsive grid system</li>
+              <li class="active">Refactor component tokens</li>
+              <li>Review pull request feedback</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to stay in flow</h2>
+          <p>Thoughtful tools that stay out of your way until you need them.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box">01</div>
+            <h3>Adaptive Focus Blocks</h3>
+            <p>Customizable Pomodoro and deep-work sessions that automatically silence non-urgent notifications.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">02</div>
+            <h3>Lightweight Roadmaps</h3>
+            <p>Organize weekly milestones without bloated boards, nested sub-menus, or status meetings.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">03</div>
+            <h3>Async Team Pulse</h3>
+            <p>Share concise end-of-day summaries with your team in one click so everyone stays aligned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="metric-panel">
+            <h3>Weekly Focus Report</h3>
+            <div class="bar-row">
+              <span>Mon</span>
+              <div class="bar"><div style="width: 78%;"></div></div>
+              <span>4.2h</span>
+            </div>
+            <div class="bar-row">
+              <span>Tue</span>
+              <div class="bar"><div style="width: 92%;"></div></div>
+              <span>5.1h</span>
+            </div>
+            <div class="bar-row">
+              <span>Wed</span>
+              <div class="bar"><div style="width: 68%;"></div></div>
+              <span>3.7h</span>
+            </div>
+            <div class="bar-row">
+              <span>Thu</span>
+              <div class="bar"><div style="width: 85%;"></div></div>
+              <span>4.8h</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="eyebrow">Why NovaPulse</span>
+          <h2>Designed around calm, measurable progress</h2>
+          <p>
+            Most productivity apps turn your workday into a second job of managing cards and notifications. NovaPulse flips that model by focusing on uninterrupted execution blocks and clear daily outcomes.
+          </p>
+          <ul class="check-list">
+            <li>Zero-clutter interface with keyboard-first navigation</li>
+            <li>Instant weekly insights without invasive tracking</li>
+            <li>Works seamlessly across desktop, tablet, and mobile</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Trusted by independent makers and product teams</h2>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial-card">
+            <p>"NovaPulse replaced three separate apps for our engineering squad. Our morning standups now take five minutes."</p>
+            <footer>
+              <strong>Aarav Mehta</strong>
+              <span>Frontend Lead, PixelCraft</span>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>"The focus timer paired with simple daily milestones helped me ship my SaaS MVP two weeks ahead of schedule."</p>
+            <footer>
+              <strong>Priya Nair</strong>
+              <span>Indie Developer</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ready to reclaim your focus?</h2>
+          <p>Start free today — no credit card required.</p>
+        </div>
+        <a href="mailto:hello@novapulse.example.com" class="btn btn-light">Request Early Access</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#hero" class="brand footer-brand">Nova<span>Pulse</span></a>
+        <p class="footer-copy">Calm productivity software for modern builders.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="mailto:hello@novapulse.example.com">Contact</a>
+      </div>
+      <p class="copyright">&copy; 2027 NovaPulse. Built by Dhvanit Shah.</p>
+    </div>
+  </footer>
+</body>
+</html>

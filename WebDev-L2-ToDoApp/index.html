@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Web App — WebDev Level 2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <span class="badge">Level 2 · Task 3</span>
+      <h1>TaskFlow To-Do</h1>
+      <p>Organize your daily work across pending and completed lists with automatic saving.</p>
+    </header>
+
+    <form id="task-form" class="task-form" novalidate>
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What needs to be done?"
+        aria-label="New task"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-add">Add Task</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert"></p>
+
+    <section class="lists-grid">
+      <div class="list-panel">
+        <div class="panel-head">
+          <h2>Pending Tasks</h2>
+          <span id="pending-count" class="count-pill">0 pending</span>
+        </div>
+        <ul id="pending-list" class="task-list"></ul>
+        <p id="pending-empty" class="empty-state">No pending tasks yet. Add one above!</p>
+      </div>
+
+      <div class="list-panel">
+        <div class="panel-head">
+          <h2>Completed Tasks</h2>
+          <span id="completed-count" class="count-pill done-pill">0 completed</span>
+        </div>
+        <ul id="completed-list" class="task-list"></ul>
+        <p id="completed-empty" class="empty-state">No completed tasks yet. Finish a task to see it here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

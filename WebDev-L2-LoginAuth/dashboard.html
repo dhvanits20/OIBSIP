@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protected Dashboard — SecureAuth</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <main class="auth-shell">
+    <section class="auth-card dashboard-card">
+      <span class="badge success-badge">Authenticated Session</span>
+      <h1>Protected Dashboard</h1>
+      <p class="subtitle">
+        Signed in as <strong id="current-user">--</strong>
+      </p>
+
+      <div class="info-box">
+        <p>This page is protected. Direct access without an active session automatically redirects back to the login page.</p>
+      </div>
+
+      <button type="button" id="logout-btn" class="btn-danger">Logout</button>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

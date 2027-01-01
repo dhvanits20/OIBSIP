@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — SecureAuth</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="register">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <span class="badge">Level 2 · Task 4</span>
+      <h1>Create Account</h1>
+      <p class="subtitle">Passwords are hashed with SHA-256 before storage.</p>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="reg-username">Username or Email</label>
+          <input id="reg-username" type="text" placeholder="e.g. dhvanit@example.com" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" placeholder="Min 8 chars, at least 1 number" autocomplete="new-password" />
+        </div>
+
+        <p id="auth-message" class="message" role="alert"></p>
+
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+
+      <p class="switch-link">
+        Already registered? <a href="index.html">Back to Login</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
