@@ -178,7 +178,7 @@ const CERTIFICATES = [
     issuer: "NVIDIA Deep Learning Institute",
     date: "Verified Credential",
     id: "NVIDIA DLI Certificate",
-    url: "https://www.linkedin.com/in/dhvanitshah-/details/certifications/",
+    url: "https://lnkd.in/gWaBeyFV",
   },
 ];
 
