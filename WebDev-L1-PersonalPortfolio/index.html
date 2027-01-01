@@ -1,14 +1,289 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dhvanit Shah — B.Sc. IT (Cyber Security Specialization), Full-Stack Developer, Data Analytics & UI Animation Enthusiast." />
-    <title>Dhvanit Shah | Cyber Security & Full-Stack Developer</title>
-  </head>
-  <body class="bg-black text-white antialiased selection:bg-red-600 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dhvanit Shah — B.Sc. IT (Cyber Security), Full-Stack Developer (MERN, FastAPI, Python), Software Engineer Intern @ Lanatus Systems LLP." />
+  <title>Dhvanit Shah | Cyber Security &amp; Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">DHVANIT<span>.</span></a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Certificates</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <img src="assets/profile.jpeg" alt="Dhvanit Shah" />
+        <div class="hero-overlay-x"></div>
+        <div class="hero-overlay-y"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">B.Sc. IT (Cyber Security Specialization) &bull; LJ University</div>
+        <h1>DHVANIT<br /><span>SHAH</span></h1>
+        <p class="hero-lead">
+          Full-Stack Developer (<strong>MERN, FastAPI, Python</strong>), Software Engineer Intern @ <strong>Lanatus Systems LLP</strong>, Web Development Intern @ <strong>Oasis Infobyte</strong>, and IEEE Student Member.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-red">Explore Projects</a>
+          <a href="assets/Dhvanit_Shah_Resume_ATS.pdf" download="Dhvanit_Shah_Resume_ATS.pdf" class="btn btn-glass">Download Resume</a>
+          <a href="https://github.com/dhvanits20" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">GH</a>
+          <a href="https://www.linkedin.com/in/dhvanitshah-/" target="_blank" rel="noopener noreferrer" class="icon-btn icon-li" aria-label="LinkedIn">in</a>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <strong>9.17</strong>
+            <span>Sem 4 SPI (B.Sc. IT)</span>
+          </div>
+          <div class="highlight-card">
+            <strong>10+</strong>
+            <span>Verified Certifications</span>
+          </div>
+          <div class="highlight-card">
+            <strong>ICMOTARSS</strong>
+            <span>2026 Research Paper</span>
+          </div>
+          <div class="highlight-card">
+            <strong>IEEE</strong>
+            <span>Student Member</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about" class="section section-dark grid-bg">
+      <div class="container about-grid">
+        <div class="about-left reveal">
+          <div class="portrait-box">
+            <img src="assets/profile2.jpeg" alt="Dhvanit Shah Portrait" />
+            <div class="portrait-caption">
+              <span class="caption-tag">LJ University &bull; B.Sc. IT</span>
+              <strong>Entering Sem 6 &bull; Cyber Security Track</strong>
+              <small>Ahmedabad, Gujarat, India</small>
+            </div>
+          </div>
+
+          <div class="spi-card">
+            <div class="spi-head">
+              <span>Academic Growth (SPI)</span>
+              <strong>Sem 4: 9.17</strong>
+            </div>
+            <div class="spi-bars">
+              <div class="spi-row"><span>Sem 1</span><div class="bar-track"><div style="width: 62%;"></div></div><strong>6.23</strong></div>
+              <div class="spi-row"><span>Sem 2</span><div class="bar-track"><div style="width: 72%;"></div></div><strong>7.18</strong></div>
+              <div class="spi-row"><span>Sem 3</span><div class="bar-track"><div style="width: 82%;"></div></div><strong>8.21</strong></div>
+              <div class="spi-row"><span>Sem 4</span><div class="bar-track"><div style="width: 92%;"></div></div><strong>9.17</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right reveal">
+          <span class="pill-tag">About Me</span>
+          <h2>Building <span>secure</span> systems, clean interfaces &amp; data-driven solutions.</h2>
+          <p class="about-text">
+            I'm a B.Sc. IT student at <strong>LJ University, Ahmedabad</strong> specializing in <strong>Cyber Security</strong>. Currently working as a <strong>Software Engineer Intern at Lanatus Systems LLP</strong> and a <strong>Web Development &amp; Designing Intern at Oasis Infobyte</strong>, I combine full-stack engineering with real-world operations—having previously built the official <a href="https://ljku.edu.in/website-placement-home" target="_blank" rel="noopener noreferrer">LJ University Placement &amp; IT Portal</a> and supervised national exams under TCS.
+          </p>
+          <p class="about-sub">
+            Beyond code and security labs (Wireshark, Kali Linux, Nmap, Cisco Packet Tracer), I build AI and WebAssembly prototypes in hackathons and co-authored an international conference paper (ICMOTARSS-2026).
+          </p>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3>Cyber Security &amp; Networking</h3>
+              <div class="tags">
+                <span>Wireshark</span><span>Kali Linux</span><span>Nmap</span><span>Cisco Packet Tracer</span><span>OWASP Top 10</span><span>Cryptography / PKI</span><span>JWT &amp; Bcrypt</span><span>RBAC</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <h3>Full-Stack &amp; Languages</h3>
+              <div class="tags">
+                <span>React</span><span>Node.js</span><span>Express.js</span><span>FastAPI</span><span>PHP / Laravel</span><span>Python</span><span>Java</span><span>JavaScript</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <h3>Data, Cloud &amp; Automation</h3>
+              <div class="tags">
+                <span>MongoDB</span><span>MySQL</span><span>Oracle SQL</span><span>Power BI</span><span>MS Excel</span><span>Docker</span><span>n8n Workflows</span><span>Git &amp; GitHub</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <h3>UI Animation &amp; Motion</h3>
+              <div class="tags">
+                <span>CSS Animations</span><span>Framer Motion</span><span>Three.js</span><span>Tailwind CSS</span><span>UI Prototyping</span><span>Demo Video Editing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Internships (Updated per LinkedIn) -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Experience &amp; Education</span>
+          <h2>Internships &amp; <span>Milestones</span></h2>
+          <p>Updated experience across software engineering, web development, university operations, and national exam supervision.</p>
+        </div>
+
+        <div class="exp-grid">
+          <article class="exp-card featured reveal">
+            <span class="exp-date">Dec 2026 &ndash; Present &bull; On-site</span>
+            <h3>Software Engineer Intern</h3>
+            <p class="exp-org">Lanatus Systems LLP &middot; Ahmedabad</p>
+            <p>Joined the Software Engineer department as a full-time Software Engineer Intern (3-month term commencing Dec 21, 2026), contributing to production engineering and full-stack development.</p>
+          </article>
+
+          <article class="exp-card featured reveal">
+            <span class="exp-date">Dec 2026 &ndash; Present &bull; Remote</span>
+            <h3>Web Development &amp; Designing Intern</h3>
+            <p class="exp-org">Oasis Infobyte &middot; SIP</p>
+            <p>Building responsive, production-style frontend and full-stack web applications—including landing pages, interactive tools, scientific calculators, and authentication systems.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-date">Feb 2026 &ndash; Nov 2026 &bull; On-site</span>
+            <h3>Website &amp; Operations Intern</h3>
+            <p class="exp-org">LJ University (LJICA) &middot; Ahmedabad</p>
+            <p>Built and launched the official Placement &amp; IT web page (PHP/Laravel, HTML/CSS, Git), handled 100+ daily admissions calls, and automated tracking with Power BI &amp; Excel dashboards.</p>
+            <a href="https://ljku.edu.in/website-placement-home" target="_blank" rel="noopener noreferrer" class="exp-link">View Live Placement Page &rarr;</a>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-date">Dec 2025 &ndash; Present &bull; Freelance</span>
+            <h3>Examination Supervisor</h3>
+            <p class="exp-org">Tata Consultancy Services (TCS) &middot; Ahmedabad</p>
+            <p>Supervised high-stakes national and government examinations including CMAT, NEET PG, Railway, and Pharmaceutical exams—enforcing strict protocols and center security.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-date">2023 &ndash; 2025</span>
+            <h3>Teacher &amp; Private Educator</h3>
+            <p class="exp-org">Self-Employed &middot; Grades 1&ndash;8</p>
+            <p>Taught a multi-subject curriculum over two years, adapting lesson plans to individual learning paces and building strong mentorship skills.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <span class="exp-date">Jun 2024 &ndash; May 2027 (Expected)</span>
+            <h3>B.Sc. IT (Cyber Security)</h3>
+            <p class="exp-org">LJ University &middot; Entering Sem 6</p>
+            <p>Completed Sem 5 specialization in Cyber Security (Wireshark, Kali Linux, Nmap, Cisco Packet Tracer, OWASP Top 10, Cryptography/PKI). SPI: 6.23 &rarr; 7.18 &rarr; 8.21 &rarr; 9.17.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-dark">
+      <div class="container">
+        <div class="projects-head reveal">
+          <div>
+            <span class="pill-tag">Selected Work</span>
+            <h2>Projects, Hackathons &amp; <span>Research</span></h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="Cyber & AI">Cyber &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="Full-Stack">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="Research & Hackathons">Research &amp; Hackathons</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Certifications (Updated per LinkedIn) -->
+    <section id="credentials" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill-tag">Licenses &amp; Certifications</span>
+          <h2>Verified Certificates &amp; <span>Recognition</span></h2>
+          <p>All verified certifications from LinkedIn across AI, Cloud Security, Cyber Security, Data Analytics, and Hackathons.</p>
+        </div>
+
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact-grid">
+        <div class="contact-left reveal">
+          <span class="pill-tag">Get in Touch</span>
+          <h2>Let's build something <span>impactful.</span></h2>
+          <p class="contact-sub">
+            Open to collaborating on full-stack applications, cybersecurity projects, data analytics dashboards, and creative UI experiences.
+          </p>
+
+          <div class="contact-cards">
+            <a href="mailto:dhvanitcshah172006@gmail.com" class="contact-item">
+              <span class="c-label">Email</span>
+              <strong>dhvanitcshah172006@gmail.com</strong>
+            </a>
+            <a href="tel:+919998322429" class="contact-item">
+              <span class="c-label">Phone</span>
+              <strong>+91 99983 22429</strong>
+            </a>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/dhvanits20" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub</a>
+            <a href="https://www.linkedin.com/in/dhvanitshah-/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn</a>
+            <a href="assets/Dhvanit_Shah_Resume_ATS.pdf" download="Dhvanit_Shah_Resume_ATS.pdf" class="btn btn-red">Resume PDF</a>
+          </div>
+        </div>
+
+        <form
+          action="https://formsubmit.co/dhvanitcshah172006@gmail.com"
+          method="POST"
+          class="contact-form reveal"
+        >
+          <h3>Send a Message</h3>
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" required placeholder="Your Name" />
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="message" rows="4" required placeholder="Tell me about your project or opportunity..."></textarea>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+          <button type="submit" class="btn btn-red full">Submit Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2027 Dhvanit Shah &middot; B.Sc. IT (Cyber Security) &middot; Built with pure HTML5, CSS3 &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
