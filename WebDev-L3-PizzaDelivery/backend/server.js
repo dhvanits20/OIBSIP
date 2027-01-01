@@ -314,7 +314,7 @@ app.patch("/api/admin/orders/:id/status", authMiddleware("admin"), async (req, r
   res.json({ order: updated });
 });
 
-initStore().then(() => {
+store.initStore().then(() => {
   app.listen(PORT, () => {
     console.log(`PizzaCraft backend running on http://localhost:${PORT}`);
   });
