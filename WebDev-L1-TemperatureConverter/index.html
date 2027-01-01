@@ -3,68 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Temperature Converter</title>
+  <title>Thermal Unit Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page">
-    <section class="card" aria-labelledby="app-title">
-      <header class="card-header">
-        <span class="tag">Level 1 · Task 3</span>
-        <h1 id="app-title">Temperature Converter</h1>
-        <p>Convert between Celsius, Fahrenheit, and Kelvin with instant validation.</p>
+  <main class="shell">
+    <section class="instrument" aria-labelledby="tool-heading">
+      <header class="instrument-head">
+        <div>
+          <h1 id="tool-heading">Temperature Converter</h1>
+          <p>Precision conversion across Celsius, Fahrenheit, and Kelvin scales.</p>
+        </div>
+        <span class="badge-live">SI &middot; Imperial</span>
       </header>
 
       <form id="converter-form" novalidate>
-        <div class="field">
-          <label for="temp-input">Temperature Value</label>
-          <input
-            id="temp-input"
-            name="temp"
-            type="text"
-            inputmode="decimal"
-            placeholder="e.g. 25 or -40"
-            autocomplete="off"
-          />
+        <div class="input-row">
+          <div class="field-group">
+            <label for="temp-input">Input Value</label>
+            <input
+              id="temp-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="e.g. 25.0"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="unit-select">Input Scale</label>
+            <select id="unit-select" aria-label="Select input temperature scale">
+              <option value="C">Celsius (&deg;C)</option>
+              <option value="F">Fahrenheit (&deg;F)</option>
+              <option value="K">Kelvin (K)</option>
+            </select>
+          </div>
         </div>
 
-        <div class="field">
-          <span class="label-text">Input Unit</span>
-          <div class="unit-group" role="radiogroup" aria-label="Input temperature unit">
-            <label class="unit-option">
-              <input type="radio" name="unit" value="C" checked />
-              <span>Celsius (&deg;C)</span>
-            </label>
-            <label class="unit-option">
-              <input type="radio" name="unit" value="F" />
-              <span>Fahrenheit (&deg;F)</span>
-            </label>
-            <label class="unit-option">
-              <input type="radio" name="unit" value="K" />
-              <span>Kelvin (K)</span>
-            </label>
-          </div>
+        <div class="presets" aria-label="Quick temperature presets">
+          <span class="preset-label">Presets:</span>
+          <button type="button" class="preset-chip" data-val="0" data-unit="C">0 &deg;C (Freezing)</button>
+          <button type="button" class="preset-chip" data-val="37" data-unit="C">37 &deg;C (Body)</button>
+          <button type="button" class="preset-chip" data-val="100" data-unit="C">100 &deg;C (Boiling)</button>
+          <button type="button" class="preset-chip" data-val="-273.15" data-unit="C">-273.15 &deg;C (0 K)</button>
         </div>
 
         <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
 
-        <button type="submit" id="convert-btn" class="convert-btn">Convert</button>
+        <button type="submit" id="convert-btn" class="convert-btn">Convert Temperature</button>
       </form>
 
-      <section class="results" aria-live="polite" aria-label="Converted results">
-        <div class="result-box">
-          <span class="result-label">Celsius</span>
+      <section class="readout-grid" aria-live="polite" aria-label="Converted values">
+        <article class="readout-card">
+          <div class="readout-top">
+            <span>Celsius</span>
+            <button type="button" class="copy-btn" data-copy="res-c">Copy</button>
+          </div>
           <strong id="res-c">-- &deg;C</strong>
-        </div>
-        <div class="result-box">
-          <span class="result-label">Fahrenheit</span>
+        </article>
+        <article class="readout-card">
+          <div class="readout-top">
+            <span>Fahrenheit</span>
+            <button type="button" class="copy-btn" data-copy="res-f">Copy</button>
+          </div>
           <strong id="res-f">-- &deg;F</strong>
-        </div>
-        <div class="result-box">
-          <span class="result-label">Kelvin</span>
+        </article>
+        <article class="readout-card">
+          <div class="readout-top">
+            <span>Kelvin</span>
+            <button type="button" class="copy-btn" data-copy="res-k">Copy</button>
+          </div>
           <strong id="res-k">-- K</strong>
-        </div>
+        </article>
       </section>
+
+      <div class="thermal-meter" aria-hidden="true">
+        <div class="meter-labels">
+          <span>-273.15 &deg;C</span>
+          <span id="thermal-tag">Awaiting input</span>
+          <span>100+ &deg;C</span>
+        </div>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+      </div>
+
+      <p id="formula-note" class="formula-note">
+        Formulas: &deg;F = (&deg;C &times; 9/5) + 32 &middot; K = &deg;C + 273.15
+      </p>
     </section>
   </main>
 

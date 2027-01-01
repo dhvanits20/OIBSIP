@@ -3,196 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaPulse — Smart Focus & Productivity Workspace</title>
+  <title>Trace — API Latency &amp; Endpoint Observability</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand">Nova<span>Pulse</span></a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>trace</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#stories">Engineers</a></li>
+          <li><a href="#pricing">Pricing</a></li>
         </ul>
       </nav>
+      <a href="#cta" class="nav-btn">Start Free</a>
     </div>
   </header>
 
-  <main>
-    <section id="hero" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="badge">Built for Deep Work</span>
-          <h1>Ship better work in half the noise.</h1>
-          <p class="hero-sub">
-            NovaPulse unifies distraction-free focus timers, project roadmaps, and calm team check-ins into one fast workspace designed for builders.
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="kicker">v2.4 &middot; OpenTelemetry Native</p>
+          <h1>See every millisecond between request and response.</h1>
+          <p class="lead">
+            Trace captures structured API timings, database query waterfalls, and payload regressions in production—with under 0.4ms overhead and zero agent bloat.
           </p>
-          <div class="hero-actions">
-            <a href="#features" class="btn btn-primary">Explore Features</a>
-            <a href="#about" class="btn btn-secondary">How It Works</a>
+          <div class="cta-row">
+            <a href="#cta" class="btn btn-dark">Deploy in 2 Minutes</a>
+            <a href="#workflow" class="btn btn-outline">Read the Architecture</a>
           </div>
-          <div class="hero-stats">
+          <dl class="trust-metrics">
             <div>
-              <strong>42k+</strong>
-              <span>Active Builders</span>
+              <dt>Overhead</dt>
+              <dd>&lt; 0.4 ms</dd>
             </div>
             <div>
-              <strong>99.9%</strong>
-              <span>Uptime</span>
+              <dt>Retention</dt>
+              <dd>30 days hot</dd>
             </div>
             <div>
-              <strong>4.9/5</strong>
-              <span>User Rating</span>
+              <dt>SDK Footprint</dt>
+              <dd>14 KB gzip</dd>
             </div>
+          </dl>
+        </div>
+
+        <aside class="terminal-card" aria-label="Sample endpoint trace">
+          <div class="terminal-top">
+            <span class="mono-pill">GET /v1/checkout/session</span>
+            <span class="status-ok">200 OK &middot; 38.4 ms</span>
+          </div>
+          <div class="waterfall">
+            <div class="span-row">
+              <span class="span-name">edge.auth.verify</span>
+              <div class="span-track"><span class="span-bar b1"></span></div>
+              <span class="span-ms">4.1 ms</span>
+            </div>
+            <div class="span-row">
+              <span class="span-name">pg.select.cart_items</span>
+              <div class="span-track"><span class="span-bar b2"></span></div>
+              <span class="span-ms">14.8 ms</span>
+            </div>
+            <div class="span-row">
+              <span class="span-name">redis.rate_limit</span>
+              <div class="span-track"><span class="span-bar b3"></span></div>
+              <span class="span-ms">2.3 ms</span>
+            </div>
+            <div class="span-row">
+              <span class="span-name">stripe.intent.create</span>
+              <div class="span-track"><span class="span-bar b4"></span></div>
+              <span class="span-ms">17.2 ms</span>
+            </div>
+          </div>
+          <pre class="code-snippet"><code>npm i @trace-dev/sdk
+trace.init({ service: "checkout-api", sampleRate: 1.0 })</code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section border-top">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Built for engineers who debug in production, not slide decks.</h2>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="card-index">01</span>
+            <h3>Sub-millisecond Span Capture</h3>
+            <p>Automatic instrumentation for Express, Fastify, FastAPI, and Go HTTP routers without monkey-patching globals.</p>
+          </article>
+          <article class="bento-card">
+            <span class="card-index">02</span>
+            <h3>N+1 Query Detection</h3>
+            <p>Flags repeated SQL queries inside a single request lifecycle and groups them by stack frame before p99 spikes.</p>
+          </article>
+          <article class="bento-card">
+            <span class="card-index">03</span>
+            <h3>Deployment Diffing</h3>
+            <p>Compare p50, p95, and error rates side-by-side across Git commits immediately after each rollout.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section alt-surface border-top">
+      <div class="container workflow-grid">
+        <div class="workflow-copy">
+          <p class="eyebrow">Workflow</p>
+          <h2>From alert to root cause in three hops.</h2>
+          <p class="body-muted">
+            Instead of stitching together log files, APM graphs, and database slow-query dumps, Trace links every slow HTTP request directly to the exact SQL statement and commit SHA that introduced it.
+          </p>
+          <ol class="step-list">
+            <li>
+              <strong>1. Ingest via OTLP</strong>
+              <span>Stream spans over gRPC or HTTP/2 with zero vendor lock-in.</span>
+            </li>
+            <li>
+              <strong>2. Correlate automatically</strong>
+              <span>Group anomalies by route, tenant ID, or upstream dependency.</span>
+            </li>
+            <li>
+              <strong>3. Ship the fix</strong>
+              <span>Export a reproducible curl command and flamegraph link to your PR.</span>
+            </li>
+          </ol>
+        </div>
+        <div class="spec-panel">
+          <h3>Supported Runtimes</h3>
+          <div class="runtime-grid">
+            <div class="runtime-item"><strong>Node.js</strong><span>18+ / ESM &amp; CJS</span></div>
+            <div class="runtime-item"><strong>Python</strong><span>FastAPI / Django</span></div>
+            <div class="runtime-item"><strong>Go</strong><span>net/http &amp; Gin</span></div>
+            <div class="runtime-item"><strong>Rust</strong><span>Axum / Tonic</span></div>
           </div>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <div class="mockup-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="mockup-title">Today's Focus Sprint</span>
-          </div>
-          <div class="mockup-body">
-            <div class="sprint-timer">25:00</div>
-            <p class="sprint-label">Deep Work · Frontend Architecture</p>
-            <div class="progress-track">
-              <div class="progress-fill"></div>
-            </div>
-            <ul class="mockup-tasks">
-              <li class="done">Finalize responsive grid system</li>
-              <li class="active">Refactor component tokens</li>
-              <li>Review pull request feedback</li>
+      </div>
+    </section>
+
+    <section id="stories" class="section border-top">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Engineering Teams</p>
+          <h2>Quietly powering fast backends.</h2>
+        </div>
+        <div class="quotes-grid">
+          <blockquote class="quote-card">
+            <p>"We cut our checkout p99 from 640ms to 110ms in one afternoon after Trace highlighted an unindexed join we had missed for months."</p>
+            <footer>
+              <strong>Rohan Kulkarni</strong>
+              <span>Staff Backend Engineer, FinLedger</span>
+            </footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>"Finally an observability tool that feels like it was written by systems engineers. Clean UI, fast queries, no bloated pricing tiers."</p>
+            <footer>
+              <strong>Meera Deshmukh</strong>
+              <span>Platform Lead, CartGrid</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section alt-surface border-top">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Transparent Pricing</p>
+          <h2>Start free. Scale without surprise per-seat bills.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Developer</h3>
+            <p class="price">$0<span>/month</span></p>
+            <p class="price-desc">For side projects and early-stage APIs.</p>
+            <ul>
+              <li>1M spans / month</li>
+              <li>7-day trace retention</li>
+              <li>Unlimited team seats</li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section features">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Features</span>
-          <h2>Everything you need to stay in flow</h2>
-          <p>Thoughtful tools that stay out of your way until you need them.</p>
-        </div>
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="icon-box">01</div>
-            <h3>Adaptive Focus Blocks</h3>
-            <p>Customizable Pomodoro and deep-work sessions that automatically silence non-urgent notifications.</p>
+            <a href="#cta" class="btn btn-outline full">Start Free</a>
           </article>
-          <article class="feature-card">
-            <div class="icon-box">02</div>
-            <h3>Lightweight Roadmaps</h3>
-            <p>Organize weekly milestones without bloated boards, nested sub-menus, or status meetings.</p>
-          </article>
-          <article class="feature-card">
-            <div class="icon-box">03</div>
-            <h3>Async Team Pulse</h3>
-            <p>Share concise end-of-day summaries with your team in one click so everyone stays aligned.</p>
+          <article class="price-card featured">
+            <h3>Production</h3>
+            <p class="price">$49<span>/month</span></p>
+            <p class="price-desc">For growing teams running live workloads.</p>
+            <ul>
+              <li>25M spans / month</li>
+              <li>30-day hot retention</li>
+              <li>Slack &amp; PagerDuty alerts</li>
+            </ul>
+            <a href="#cta" class="btn btn-dark full">Start 14-Day Trial</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section about">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <div class="metric-panel">
-            <h3>Weekly Focus Report</h3>
-            <div class="bar-row">
-              <span>Mon</span>
-              <div class="bar"><div style="width: 78%;"></div></div>
-              <span>4.2h</span>
-            </div>
-            <div class="bar-row">
-              <span>Tue</span>
-              <div class="bar"><div style="width: 92%;"></div></div>
-              <span>5.1h</span>
-            </div>
-            <div class="bar-row">
-              <span>Wed</span>
-              <div class="bar"><div style="width: 68%;"></div></div>
-              <span>3.7h</span>
-            </div>
-            <div class="bar-row">
-              <span>Thu</span>
-              <div class="bar"><div style="width: 85%;"></div></div>
-              <span>4.8h</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-content">
-          <span class="eyebrow">Why NovaPulse</span>
-          <h2>Designed around calm, measurable progress</h2>
-          <p>
-            Most productivity apps turn your workday into a second job of managing cards and notifications. NovaPulse flips that model by focusing on uninterrupted execution blocks and clear daily outcomes.
-          </p>
-          <ul class="check-list">
-            <li>Zero-clutter interface with keyboard-first navigation</li>
-            <li>Instant weekly insights without invasive tracking</li>
-            <li>Works seamlessly across desktop, tablet, and mobile</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="testimonials" class="section testimonials">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Testimonials</span>
-          <h2>Trusted by independent makers and product teams</h2>
-        </div>
-        <div class="testimonial-grid">
-          <blockquote class="testimonial-card">
-            <p>"NovaPulse replaced three separate apps for our engineering squad. Our morning standups now take five minutes."</p>
-            <footer>
-              <strong>Aarav Mehta</strong>
-              <span>Frontend Lead, PixelCraft</span>
-            </footer>
-          </blockquote>
-          <blockquote class="testimonial-card">
-            <p>"The focus timer paired with simple daily milestones helped me ship my SaaS MVP two weeks ahead of schedule."</p>
-            <footer>
-              <strong>Priya Nair</strong>
-              <span>Indie Developer</span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section cta-banner">
-      <div class="container cta-inner">
+    <section id="cta" class="section border-top">
+      <div class="container cta-box">
         <div>
-          <h2>Ready to reclaim your focus?</h2>
-          <p>Start free today — no credit card required.</p>
+          <h2>Ready to profile your API?</h2>
+          <p>Create a workspace in seconds—no credit card required.</p>
         </div>
-        <a href="mailto:hello@novapulse.example.com" class="btn btn-light">Request Early Access</a>
+        <a href="mailto:hello@trace-observability.dev" class="btn btn-dark">Request Workspace</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="site-footer border-top">
+    <div class="container footer-grid">
       <div>
-        <a href="#hero" class="brand footer-brand">Nova<span>Pulse</span></a>
-        <p class="footer-copy">Calm productivity software for modern builders.</p>
+        <a href="#top" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>trace</span>
+        </a>
+        <p class="footer-note">Lightweight API observability for modern engineering teams.</p>
       </div>
-      <div class="footer-links">
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="mailto:hello@novapulse.example.com">Contact</a>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#pricing">Pricing</a>
       </div>
-      <p class="copyright">&copy; 2027 NovaPulse. Built by Dhvanit Shah.</p>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://github.com/dhvanits20" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="mailto:hello@trace-observability.dev">Email</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2027 Trace Systems. Designed &amp; built by Dhvanit Shah.</p>
     </div>
   </footer>
 </body>

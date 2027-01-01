@@ -3,36 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register — SecureAuth</title>
+  <title>Create Account &mdash; VaultAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="register">
-  <main class="auth-shell">
-    <section class="auth-card">
-      <span class="badge">Level 2 · Task 4</span>
-      <h1>Create Account</h1>
-      <p class="subtitle">Passwords are hashed with SHA-256 before storage.</p>
+  <div class="split-layout">
+    <aside class="brand-panel">
+      <div class="brand-mark">VaultAuth</div>
+      <div class="brand-copy">
+        <h2>Register once, access your protected workspace.</h2>
+        <p>Enforces strong password rules, duplicate account checks, and SHA-256 digest storage.</p>
+      </div>
+      <p class="brand-foot">Web Crypto API &middot; Session Protected</p>
+    </aside>
 
-      <form id="register-form" novalidate>
-        <div class="field">
-          <label for="reg-username">Username or Email</label>
-          <input id="reg-username" type="text" placeholder="e.g. dhvanit@example.com" autocomplete="username" />
-        </div>
-        <div class="field">
-          <label for="reg-password">Password</label>
-          <input id="reg-password" type="password" placeholder="Min 8 chars, at least 1 number" autocomplete="new-password" />
-        </div>
+    <main class="form-panel">
+      <div class="form-box">
+        <h1>Create your account</h1>
+        <p class="subtitle">Choose a unique username or email and a strong password.</p>
 
-        <p id="auth-message" class="message" role="alert"></p>
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="reg-username">Username or Email</label>
+            <input id="reg-username" type="text" placeholder="you@example.com" autocomplete="username" />
+          </div>
 
-        <button type="submit" class="btn-primary">Register</button>
-      </form>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="pw-wrap">
+              <input id="reg-password" type="password" placeholder="At least 8 characters &amp; 1 number" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" data-target="reg-password">Show</button>
+            </div>
+            <ul class="pw-rules" aria-live="polite">
+              <li id="rule-len">Minimum 8 characters</li>
+              <li id="rule-num">Contains at least 1 number</li>
+            </ul>
+          </div>
 
-      <p class="switch-link">
-        Already registered? <a href="index.html">Back to Login</a>
-      </p>
-    </section>
-  </main>
+          <p id="auth-message" class="message" role="alert"></p>
+
+          <button type="submit" class="btn-primary">Register</button>
+        </form>
+
+        <p class="switch-link">
+          Already have an account? <a href="index.html">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
 
   <script src="auth.js"></script>
 </body>

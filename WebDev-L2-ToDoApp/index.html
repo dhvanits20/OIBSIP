@@ -3,46 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do Web App — WebDev Level 2</title>
+  <title>TaskFlow &mdash; Daily Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="app">
-    <header class="app-header">
-      <span class="badge">Level 2 · Task 3</span>
-      <h1>TaskFlow To-Do</h1>
-      <p>Organize your daily work across pending and completed lists with automatic saving.</p>
+  <main class="workspace">
+    <header class="top-bar">
+      <div>
+        <h1>TaskFlow</h1>
+        <p>Stay focused on what's next. All tasks sync locally in your browser.</p>
+      </div>
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Filter tasks..." aria-label="Filter tasks" />
+      </div>
     </header>
 
-    <form id="task-form" class="task-form" novalidate>
-      <input
-        id="task-input"
-        type="text"
-        placeholder="What needs to be done?"
-        aria-label="New task"
-        autocomplete="off"
-      />
-      <button type="submit" class="btn-add">Add Task</button>
-    </form>
-    <p id="form-error" class="form-error" role="alert"></p>
+    <section class="composer-card" aria-label="Add a new task">
+      <form id="task-form" class="task-form" novalidate>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="Add a task (e.g. Ship responsive navbar fix)..."
+          aria-label="New task"
+          autocomplete="off"
+        />
+        <select id="priority-select" aria-label="Task priority">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <button type="submit" class="btn-add">Add Task</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </section>
 
-    <section class="lists-grid">
-      <div class="list-panel">
-        <div class="panel-head">
-          <h2>Pending Tasks</h2>
-          <span id="pending-count" class="count-pill">0 pending</span>
+    <section class="board">
+      <div class="column">
+        <div class="col-header">
+          <div class="col-title">
+            <h2>Pending Tasks</h2>
+            <span id="pending-count" class="pill pill-pending">0 pending</span>
+          </div>
         </div>
         <ul id="pending-list" class="task-list"></ul>
-        <p id="pending-empty" class="empty-state">No pending tasks yet. Add one above!</p>
+        <p id="pending-empty" class="empty-msg">All caught up. Add a task above to get started.</p>
       </div>
 
-      <div class="list-panel">
-        <div class="panel-head">
-          <h2>Completed Tasks</h2>
-          <span id="completed-count" class="count-pill done-pill">0 completed</span>
+      <div class="column">
+        <div class="col-header">
+          <div class="col-title">
+            <h2>Completed Tasks</h2>
+            <span id="completed-count" class="pill pill-done">0 completed</span>
+          </div>
+          <button type="button" id="clear-completed" class="btn-ghost">Clear done</button>
         </div>
         <ul id="completed-list" class="task-list"></ul>
-        <p id="completed-empty" class="empty-state">No completed tasks yet. Finish a task to see it here.</p>
+        <p id="completed-empty" class="empty-msg">Completed tasks will appear here.</p>
       </div>
     </section>
   </main>

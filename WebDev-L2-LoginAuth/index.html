@@ -3,36 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — SecureAuth</title>
+  <title>Sign In &mdash; VaultAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="login">
-  <main class="auth-shell">
-    <section class="auth-card">
-      <span class="badge">Level 2 · Task 4</span>
-      <h1>Welcome Back</h1>
-      <p class="subtitle">Sign in to access your protected dashboard.</p>
+  <div class="split-layout">
+    <aside class="brand-panel">
+      <div class="brand-mark">VaultAuth</div>
+      <div class="brand-copy">
+        <h2>Client-side session security, built cleanly.</h2>
+        <p>Credentials are hashed in-browser using Web Crypto SHA-256 before persistence—never stored in plain text.</p>
+      </div>
+      <p class="brand-foot">Zero external dependencies &middot; Local session guard</p>
+    </aside>
 
-      <form id="login-form" novalidate>
-        <div class="field">
-          <label for="login-username">Username or Email</label>
-          <input id="login-username" type="text" placeholder="Enter your username or email" autocomplete="username" />
-        </div>
-        <div class="field">
-          <label for="login-password">Password</label>
-          <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" />
-        </div>
+    <main class="form-panel">
+      <div class="form-box">
+        <h1>Sign in to your account</h1>
+        <p class="subtitle">Enter your registered username or email to continue.</p>
 
-        <p id="auth-message" class="message" role="alert"></p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-username">Username or Email</label>
+            <input id="login-username" type="text" placeholder="you@example.com" autocomplete="username" />
+          </div>
 
-        <button type="submit" class="btn-primary">Login</button>
-      </form>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" data-target="login-password">Show</button>
+            </div>
+          </div>
 
-      <p class="switch-link">
-        Don't have an account? <a href="register.html">Register here</a>
-      </p>
-    </section>
-  </main>
+          <p id="auth-message" class="message" role="alert"></p>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+
+        <p class="switch-link">
+          New here? <a href="register.html">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
 
   <script src="auth.js"></script>
 </body>

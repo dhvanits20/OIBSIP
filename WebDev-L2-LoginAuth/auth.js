@@ -38,6 +38,16 @@ function showMessage(text, isSuccess = false) {
   el.classList.toggle("success", isSuccess);
 }
 
+document.querySelectorAll(".toggle-pw").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    const isPassword = input.type === "password";
+    input.type = isPassword ? "text" : "password";
+    btn.textContent = isPassword ? "Hide" : "Show";
+  });
+});
+
 const page = document.body.dataset.page;
 
 if (page === "dashboard") {
@@ -46,6 +56,10 @@ if (page === "dashboard") {
     window.location.replace("index.html");
   } else {
     document.getElementById("current-user").textContent = session.username;
+    document.getElementById("meta-user").textContent = session.username;
+    document.getElementById("meta-time").textContent = new Date(
+      session.loggedInAt
+    ).toLocaleString();
     document.getElementById("logout-btn").addEventListener("click", () => {
       localStorage.removeItem(SESSION_KEY);
       window.location.replace("index.html");
@@ -55,10 +69,20 @@ if (page === "dashboard") {
 
 if (page === "register") {
   const form = document.getElementById("register-form");
+  const pwInput = document.getElementById("reg-password");
+  const ruleLen = document.getElementById("rule-len");
+  const ruleNum = document.getElementById("rule-num");
+
+  pwInput.addEventListener("input", () => {
+    const val = pwInput.value;
+    ruleLen.classList.toggle("valid", val.length >= 8);
+    ruleNum.classList.toggle("valid", /\d/.test(val));
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const username = document.getElementById("reg-username").value.trim();
-    const password = document.getElementById("reg-password").value;
+    const password = pwInput.value;
 
     if (!username || !password) {
       showMessage("Both username/email and password are required.");
@@ -66,7 +90,7 @@ if (page === "register") {
     }
 
     if (password.length < 8 || !/\d/.test(password)) {
-      showMessage("Password must be at least 8 characters long and include at least 1 number.");
+      showMessage("Password must be at least 8 characters and include at least 1 number.");
       return;
     }
 
@@ -83,7 +107,7 @@ if (page === "register") {
     users.push({ username, passwordHash, createdAt: new Date().toISOString() });
     saveUsers(users);
 
-    showMessage("Registration successful! Redirecting to login...", true);
+    showMessage("Account created. Redirecting to sign in...", true);
     setTimeout(() => {
       window.location.href = "index.html";
     }, 900);

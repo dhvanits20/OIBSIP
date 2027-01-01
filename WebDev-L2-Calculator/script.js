@@ -1,11 +1,14 @@
 const expressionEl = document.getElementById("expression");
 const resultEl = document.getElementById("result");
 const keysContainer = document.querySelector(".keys");
+const historyList = document.getElementById("history-list");
+const clearHistoryBtn = document.getElementById("clear-history");
 
 let tokens = [];
 let currentInput = "0";
 let justEvaluated = false;
 let hasError = false;
+let history = [];
 
 const OP_SYMBOLS = {
   "+": "+",
@@ -15,11 +18,32 @@ const OP_SYMBOLS = {
 };
 
 function updateDisplay() {
-  const exprText = tokens
+  expressionEl.textContent = tokens
     .map((t) => (OP_SYMBOLS[t] ? ` ${OP_SYMBOLS[t]} ` : t))
     .join("");
-  expressionEl.textContent = exprText;
   resultEl.textContent = currentInput;
+}
+
+function renderHistory() {
+  historyList.innerHTML = "";
+  if (history.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "history-empty";
+    empty.textContent = "No calculations yet.";
+    historyList.appendChild(empty);
+    return;
+  }
+
+  history.slice(0, 8).forEach((entry) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+    const expr = document.createElement("span");
+    expr.textContent = entry.expr;
+    const val = document.createElement("strong");
+    val.textContent = `= ${entry.val}`;
+    li.append(expr, val);
+    historyList.appendChild(li);
+  });
 }
 
 function resetCalculator() {
@@ -31,9 +55,7 @@ function resetCalculator() {
 }
 
 function appendDigit(digit) {
-  if (hasError) {
-    resetCalculator();
-  }
+  if (hasError) resetCalculator();
 
   if (justEvaluated) {
     tokens = [];
@@ -52,14 +74,19 @@ function appendDigit(digit) {
   } else {
     currentInput += digit;
   }
+  updateDisplay();
+}
 
+function toggleSign() {
+  if (hasError || currentInput === "0") return;
+  currentInput = currentInput.startsWith("-")
+    ? currentInput.slice(1)
+    : `-${currentInput}`;
   updateDisplay();
 }
 
 function pushOperator(op) {
-  if (hasError) {
-    resetCalculator();
-  }
+  if (hasError) resetCalculator();
 
   if (justEvaluated) {
     tokens = [currentInput, op];
@@ -75,12 +102,10 @@ function pushOperator(op) {
     tokens.push(currentInput, op);
     currentInput = "0";
   }
-
   updateDisplay();
 }
 
 function evaluateTokens(exprTokens) {
-  // Precedence-aware evaluation without eval(): * and / first, then + and -
   const pass1 = [];
   let i = 0;
 
@@ -90,10 +115,9 @@ function evaluateTokens(exprTokens) {
       const prev = parseFloat(pass1.pop());
       const next = parseFloat(exprTokens[i + 1]);
       if (token === "/" && next === 0) {
-        return { error: "Cannot divide by 0" };
+        return { error: "Error: Div by 0" };
       }
-      const val = token === "*" ? prev * next : prev / next;
-      pass1.push(val);
+      pass1.push(token === "*" ? prev * next : prev / next);
       i += 2;
     } else {
       pass1.push(token);
@@ -127,9 +151,17 @@ function calculateResult() {
     return;
   }
 
-  expressionEl.textContent =
-    fullExpr.map((t) => (OP_SYMBOLS[t] ? ` ${OP_SYMBOLS[t]} ` : t)).join("") + " =";
+  const formattedExpr = fullExpr
+    .map((t) => (OP_SYMBOLS[t] ? ` ${OP_SYMBOLS[t]} ` : t))
+    .join("");
+  expressionEl.textContent = `${formattedExpr} =`;
   resultEl.textContent = outcome.value;
+
+  if (tokens.length > 0) {
+    history.unshift({ expr: formattedExpr, val: outcome.value });
+    renderHistory();
+  }
+
   tokens = [];
   currentInput = outcome.value;
   justEvaluated = true;
@@ -140,11 +172,8 @@ function handleBackspace() {
     resetCalculator();
     return;
   }
-  if (currentInput.length <= 1) {
-    currentInput = "0";
-  } else {
-    currentInput = currentInput.slice(0, -1);
-  }
+  currentInput = currentInput.length <= 1 ? "0" : currentInput.slice(0, -1);
+  if (currentInput === "-") currentInput = "0";
   updateDisplay();
 }
 
@@ -160,9 +189,32 @@ keysContainer.addEventListener("click", (event) => {
     resetCalculator();
   } else if (button.dataset.action === "backspace") {
     handleBackspace();
+  } else if (button.dataset.action === "sign") {
+    toggleSign();
   } else if (button.dataset.action === "equals") {
     calculateResult();
   }
 });
 
+document.addEventListener("keydown", (event) => {
+  if (/^[0-9.]$/.test(event.key)) {
+    appendDigit(event.key);
+  } else if (["+", "-", "*", "/"].includes(event.key)) {
+    pushOperator(event.key);
+  } else if (event.key === "Enter" || event.key === "=") {
+    event.preventDefault();
+    calculateResult();
+  } else if (event.key === "Backspace") {
+    handleBackspace();
+  } else if (event.key === "Escape") {
+    resetCalculator();
+  }
+});
+
+clearHistoryBtn.addEventListener("click", () => {
+  history = [];
+  renderHistory();
+});
+
 updateDisplay();
+renderHistory();

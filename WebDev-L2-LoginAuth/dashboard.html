@@ -3,25 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Protected Dashboard — SecureAuth</title>
+  <title>Workspace &mdash; VaultAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="dashboard">
-  <main class="auth-shell">
-    <section class="auth-card dashboard-card">
-      <span class="badge success-badge">Authenticated Session</span>
-      <h1>Protected Dashboard</h1>
-      <p class="subtitle">
-        Signed in as <strong id="current-user">--</strong>
-      </p>
+  <div class="dash-shell">
+    <header class="dash-header">
+      <div class="dash-brand">VaultAuth</div>
+      <button type="button" id="logout-btn" class="btn-logout">Sign Out</button>
+    </header>
 
-      <div class="info-box">
-        <p>This page is protected. Direct access without an active session automatically redirects back to the login page.</p>
-      </div>
+    <main class="dash-main">
+      <section class="dash-card">
+        <span class="status-tag">Active Authenticated Session</span>
+        <h1>Welcome, <span id="current-user">--</span></h1>
+        <p class="subtitle">You are viewing a protected route. Direct navigation without an active session redirects back to the login screen.</p>
 
-      <button type="button" id="logout-btn" class="btn-danger">Logout</button>
-    </section>
-  </main>
+        <dl class="session-grid">
+          <div class="session-item">
+            <dt>Account</dt>
+            <dd id="meta-user">--</dd>
+          </div>
+          <div class="session-item">
+            <dt>Signed In</dt>
+            <dd id="meta-time">--</dd>
+          </div>
+          <div class="session-item">
+            <dt>Password Storage</dt>
+            <dd>SHA-256 Digest</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </div>
 
   <script src="auth.js"></script>
 </body>
