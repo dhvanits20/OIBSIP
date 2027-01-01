@@ -3,31 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. A.P.J. Abdul Kalam &mdash; An Editorial Tribute</title>
+  <title>Dr. A.P.J. Abdul Kalam &mdash; Interactive Editorial Tribute</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true">
+    <div id="read-progress-bar" class="read-progress-bar"></div>
+  </div>
+
   <header class="masthead">
     <div class="container masthead-inner">
       <span class="edition">Biographical Feature &middot; 1931 &ndash; 2015</span>
-      <span class="edition">Rameswaram &middot; New Delhi</span>
+      <nav class="chapter-nav" aria-label="Page sections">
+        <a href="#biography">Biography</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#milestones">Milestones</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero-band">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <p class="kicker">Scientist, Statesman, Educator</p>
           <h1>Dr. A.P.J. Abdul Kalam</h1>
           <p class="subtitle">
             From a modest coastal town in Tamil Nadu to the helm of India's space and missile programmes—and finally to Rashtrapati Bhavan as the People's President.
           </p>
+          <a href="#biography" class="hero-cta">Read the Feature &darr;</a>
         </div>
-        <figure class="portrait-frame">
+        <figure class="portrait-frame reveal">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/6/6e/A._P._J._Abdul_Kalam.jpg"
             alt="Portrait of Dr. A.P.J. Abdul Kalam"
@@ -37,9 +46,9 @@
       </div>
     </section>
 
-    <section class="essay-band">
+    <section id="biography" class="essay-band">
       <div class="container essay-grid">
-        <aside class="quick-facts" aria-label="Biographical summary">
+        <aside class="quick-facts reveal" aria-label="Biographical summary">
           <h2>At a Glance</h2>
           <dl>
             <dt>Born</dt>
@@ -53,7 +62,7 @@
           </dl>
         </aside>
 
-        <article class="essay-body">
+        <article class="essay-body reveal">
           <h2>A Life Dedicated to Self-Reliance and Learning</h2>
           <p class="dropcap">
             Avul Pakir Jainulabdeen Abdul Kalam was born into a boat-owner's family in Rameswaram, Tamil Nadu, where mornings began long before sunrise. To help support his household, young Kalam delivered newspapers across town before walking to school—an early discipline that shaped his lifelong respect for ordinary working people and curious students.
@@ -71,40 +80,67 @@
       </div>
     </section>
 
-    <section class="quote-band">
-      <div class="container quote-wrap">
-        <blockquote>
-          <p>&ldquo;Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.&rdquo;</p>
-          <footer>&mdash; Dr. A.P.J. Abdul Kalam, <em>Ignited Minds</em></footer>
+    <section id="quotes" class="quote-band">
+      <div class="container quote-wrap reveal">
+        <div class="quote-controls">
+          <span class="quote-label">Selected Words (<span id="quote-index">1</span>/4)</span>
+          <div class="quote-btns">
+            <button type="button" id="prev-quote" class="q-btn" aria-label="Previous quote">&larr;</button>
+            <button type="button" id="next-quote" class="q-btn" aria-label="Next quote">&rarr;</button>
+          </div>
+        </div>
+        <blockquote id="quote-box" class="quote-box">
+          <p id="quote-text">&ldquo;Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.&rdquo;</p>
+          <footer id="quote-source">&mdash; Dr. A.P.J. Abdul Kalam, <em>Ignited Minds</em></footer>
         </blockquote>
       </div>
     </section>
 
-    <section class="timeline-band">
-      <div class="container">
-        <h2>Selected Milestones</h2>
-        <ol class="milestones">
+    <section id="milestones" class="timeline-band">
+      <div class="container reveal">
+        <div class="timeline-head">
+          <h2>Interactive Milestones</h2>
+          <p>Select any era below to inspect the full historical context.</p>
+        </div>
+
+        <ol class="milestones" role="tablist" aria-label="Career milestones">
           <li>
-            <span class="year">1969</span>
-            <h3>Transferred to ISRO</h3>
-            <p>Appointed project director of SLV-III, India's first indigenous satellite launch vehicle.</p>
+            <button type="button" class="milestone-btn active" data-index="0" role="tab" aria-selected="true">
+              <span class="year">1969</span>
+              <strong>Transferred to ISRO</strong>
+              <span>Led India's first indigenous SLV-III team</span>
+            </button>
           </li>
           <li>
-            <span class="year">1980</span>
-            <h3>Rohini Satellite Orbit</h3>
-            <p>SLV-III successfully deployed Rohini RS-1 into near-Earth orbit from Sriharikota.</p>
+            <button type="button" class="milestone-btn" data-index="1" role="tab" aria-selected="false">
+              <span class="year">1980</span>
+              <strong>Rohini Satellite Orbit</strong>
+              <span>Historic launch from Sriharikota</span>
+            </button>
           </li>
           <li>
-            <span class="year">1997</span>
-            <h3>Bharat Ratna</h3>
-            <p>Conferred India's highest civilian award for scientific leadership and national service.</p>
+            <button type="button" class="milestone-btn" data-index="2" role="tab" aria-selected="false">
+              <span class="year">1997</span>
+              <strong>Bharat Ratna</strong>
+              <span>India's highest civilian honour</span>
+            </button>
           </li>
           <li>
-            <span class="year">2002</span>
-            <h3>11th President of India</h3>
-            <p>Served from 2002 to 2007, championing India Vision 2020 and youth scientific temper.</p>
+            <button type="button" class="milestone-btn" data-index="3" role="tab" aria-selected="false">
+              <span class="year">2002</span>
+              <strong>11th President of India</strong>
+              <span>Champion of India Vision 2020</span>
+            </button>
           </li>
         </ol>
+
+        <article id="milestone-detail" class="milestone-detail" aria-live="polite">
+          <span id="detail-year" class="detail-year">1969 &middot; Space Research</span>
+          <h3 id="detail-title">Transferred to ISRO as Project Director of SLV-III</h3>
+          <p id="detail-body">
+            After working on hovercraft and sounding rockets at INCOSPAR, Dr. Kalam moved to the Indian Space Research Organisation in 1969. He was entrusted with leading the SLV-III programme—an ambitious effort to build India's first home-grown satellite launch vehicle from scratch.
+          </p>
+        </article>
       </div>
     </section>
   </main>
@@ -114,5 +150,7 @@
       <p>Editorial Tribute &middot; Crafted by Dhvanit Shah</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
