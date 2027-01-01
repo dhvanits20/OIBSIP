@@ -197,7 +197,7 @@ export default function App() {
       {/* Hero + Navbar (Feane Style) */}
       <div className="hero-area">
         <div className="hero-bg">
-          <img src="/images/hero-bg.jpg" alt="Artisan Pizza" />
+          <img src="/images/hero-pizza.jpg" alt="Wood-Fired Artisan Pizza and Chilled Cola" />
         </div>
 
         <header className="navbar">
@@ -261,7 +261,7 @@ export default function App() {
         <div className="container offer-grid">
           <article className="offer-card">
             <div className="offer-img">
-              <img src="/images/o1.jpg" alt="Custom Pizza Offer" />
+              <img src="/images/f1.png" alt="Custom Pizza Offer" />
             </div>
             <div className="offer-info">
               <h3>Custom Pizza Fest</h3>
@@ -271,7 +271,7 @@ export default function App() {
           </article>
           <article className="offer-card">
             <div className="offer-img">
-              <img src="/images/o2.jpg" alt="Chef Signature Offer" />
+              <img src="/images/f3.png" alt="Chef Signature Offer" />
             </div>
             <div className="offer-info">
               <h3>Chef&apos;s Signature</h3>
@@ -516,7 +516,7 @@ export default function App() {
       <section id="about" className="about-section">
         <div className="container about-grid">
           <div className="about-img">
-            <img src="/images/about-img.png" alt="About PizzaCraft" />
+            <img src="/images/about-pizza.jpg" alt="Exploded Artisan Pizza" />
           </div>
           <div className="about-copy">
             <h2>We Are PizzaCraft</h2>
