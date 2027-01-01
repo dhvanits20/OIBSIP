@@ -48,6 +48,63 @@ document.querySelectorAll(".toggle-pw").forEach((btn) => {
   });
 });
 
+// Simulated Social OAuth (Google / GitHub / LinkedIn)
+let activeProvider = null;
+const oauthModal = document.getElementById("oauth-modal");
+const oauthTitle = document.getElementById("oauth-title");
+const oauthSubtitle = document.getElementById("oauth-subtitle");
+const oauthEmailInput = document.getElementById("oauth-email");
+const oauthForm = document.getElementById("oauth-form");
+const oauthCancel = document.getElementById("oauth-cancel");
+
+if (oauthModal) {
+  document.querySelectorAll(".oauth-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeProvider = btn.dataset.provider;
+      oauthTitle.textContent = `Continue with ${activeProvider}`;
+      oauthSubtitle.textContent = `Authorize your ${activeProvider} account to sign in to VaultAuth.`;
+      oauthEmailInput.value = "";
+      oauthModal.classList.remove("hidden");
+      oauthEmailInput.focus();
+    });
+  });
+
+  oauthCancel.addEventListener("click", () => {
+    oauthModal.classList.add("hidden");
+    activeProvider = null;
+  });
+
+  oauthForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const email = oauthEmailInput.value.trim();
+    if (!email || !activeProvider) return;
+
+    const users = getUsers();
+    const existing = users.find(
+      (u) => u.username.toLowerCase() === email.toLowerCase()
+    );
+    if (!existing) {
+      users.push({
+        username: email,
+        passwordHash: null,
+        provider: activeProvider,
+        createdAt: new Date().toISOString(),
+      });
+      saveUsers(users);
+    }
+
+    localStorage.setItem(
+      SESSION_KEY,
+      JSON.stringify({
+        username: email,
+        provider: activeProvider,
+        loggedInAt: new Date().toISOString(),
+      })
+    );
+    window.location.href = "dashboard.html";
+  });
+}
+
 const page = document.body.dataset.page;
 
 if (page === "dashboard") {
@@ -57,6 +114,8 @@ if (page === "dashboard") {
   } else {
     document.getElementById("current-user").textContent = session.username;
     document.getElementById("meta-user").textContent = session.username;
+    document.getElementById("meta-provider").textContent =
+      session.provider || "Email & Password (SHA-256)";
     document.getElementById("meta-time").textContent = new Date(
       session.loggedInAt
     ).toLocaleString();
@@ -104,7 +163,12 @@ if (page === "register") {
     }
 
     const passwordHash = await hashPassword(password);
-    users.push({ username, passwordHash, createdAt: new Date().toISOString() });
+    users.push({
+      username,
+      passwordHash,
+      provider: "Email & Password (SHA-256)",
+      createdAt: new Date().toISOString(),
+    });
     saveUsers(users);
 
     showMessage("Account created. Redirecting to sign in...", true);
@@ -146,7 +210,11 @@ if (page === "login") {
 
     localStorage.setItem(
       SESSION_KEY,
-      JSON.stringify({ username: matched.username, loggedInAt: new Date().toISOString() })
+      JSON.stringify({
+        username: matched.username,
+        provider: matched.provider || "Email & Password (SHA-256)",
+        loggedInAt: new Date().toISOString(),
+      })
     );
     window.location.href = "dashboard.html";
   });
